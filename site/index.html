@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Заявка покупателя · Поставка</title>
+  <link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="./icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap mast-inner">
+    <div class="brand"><svg aria-hidden="true"><use href="./icons.svg#box"/></svg>Поставка</div>
+    <div class="subbrand">Кабинет покупателя</div>
+    <button class="chip payer" id="payer" data-source-role="details" aria-haspopup="dialog" disabled>
+      <svg class="icon" aria-hidden="true"><use href="./icons.svg#building"/></svg>
+      <span id="company">Реквизиты</span>
+      <svg class="icon chevron" aria-hidden="true"><use href="./icons.svg#down"/></svg>
+    </button>
+  </div></header>
+  <main class="wrap">
+    <noscript>Для показа заявки включите JavaScript.</noscript>
+    <p id="error" role="alert" hidden>Не удалось загрузить заявку. Проверьте соединение и обновите страницу.</p>
+    <div class="headline">
+      <h1>Заявка <span id="number"></span></h1>
+      <label class="picker"><span class="picker-name">Этап в демо</span>
+        <span class="select-box">
+          <select class="form-select" data-source-role="scenes" id="scene" disabled></select>
+          <svg class="icon" aria-hidden="true"><use href="./icons.svg#down"/></svg>
+        </span>
+      </label>
+    </div>
+    <div id="order" hidden>
+      <div class="summary">
+        <section class="progress" aria-labelledby="progress-title">
+          <h2 id="progress-title" aria-live="polite"></h2>
+          <p id="instruction"></p>
+          <ol id="steps" aria-label="Этапы заявки в демо"></ol>
+        </section>
+        <section class="invoice" aria-labelledby="doc-title">
+          <div class="doc-head">
+            <h2 id="doc-title"></h2>
+            <span class="payment" id="payment"></span>
+          </div>
+          <div id="total"></div>
+          <p id="cost-hint"></p>
+          <a data-source-role="document" class="form-submit" id="download" href="./invoice-demo.pdf" download="DEMO-853933.pdf">
+            <svg class="icon" aria-hidden="true"><use href="./icons.svg#download"/></svg>Скачать счёт
+            <span>PDF</span>
+          </a>
+          <p id="notice">Учебный счёт. Оплачивать не нужно.</p>
+        </section>
+      </div>
+      <section class="items" aria-labelledby="positions">
+        <div class="tools">
+          <h2 id="positions">Позиции</h2>
+          <div class="filter-bar" role="group" aria-label="По готовности">
+            <button type="button" class="chip is-active" data-source-role="filter" data-filter="all" aria-pressed="true">Все <span></span></button>
+            <button type="button" class="chip" data-source-role="filter" data-filter="matched" aria-pressed="false">Подобраны <span></span></button>
+            <button type="button" class="chip" data-source-role="filter" data-filter="pending" aria-pressed="false">В подборе <span></span></button>
+          </div>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="./icons.svg#search"/></svg>
+            <input id="query" type="search" class="form-input" data-source-role="search" aria-label="Поиск по названию или артикулу" placeholder="Название или артикул" autocomplete="off">
+          </label>
+        </div>
+        <p id="found" class="sr" role="status"></p>
+        <div class="sheet">
+          <table>
+            <caption class="sr">Товары из заявки и предложение поставщика</caption>
+            <thead><tr>
+              <th scope="col">Ваша заявка</th><th scope="col">Товар поставщика</th>
+              <th scope="col">Кол-во</th><th scope="col">За единицу</th><th scope="col">Сумма</th>
+              <th scope="col">Отгрузка после оплаты</th>
+            </tr></thead>
+            <tbody id="lines"></tbody>
+          </table>
+          <div class="empty-state" id="empty" hidden>
+            <p>Таких позиций нет</p>
+            <button class="chip" id="reset" data-source-role="filter">Сбросить фильтры</button>
+          </div>
+          <div class="footer-total" id="footer"></div>
+        </div>
+      </section>
+      <p class="endnote">Демонстрационная заявка. Все реквизиты и цены учебные.</p>
+    </div>
+  </main>
+  <dialog id="details" aria-labelledby="payer-title">
+    <div class="dialog-head">
+      <h2 id="payer-title">Реквизиты плательщика</h2>
+      <button class="chip close" id="close" aria-label="Закрыть реквизиты" data-source-role="details" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="./icons.svg#close"/></svg>
+      </button>
+    </div>
+    <dl id="fields"></dl>
+    <p>Учебные реквизиты. Для реальных платежей не подходят.</p>
+  </dialog>
+</body>
+</html>
